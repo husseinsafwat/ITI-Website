@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Instructors - ITI Application{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Instructors List</h2>
+
+{% if instructors %}
+    <div class="card-grid">
+        {% for instructor in instructors %}
+            <a href="{% url 'instructors:detail' instructor.id %}" class="card">
+                <div class="card-image">
+                    {% if instructor.instructor_image %}
+                        <img src="{{ instructor.instructor_image.url }}" alt="{{ instructor.instructor_name }}">
+                    {% else %}
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3em; color: #ddd;">
+                            👨‍🏫
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <h3>{{ instructor.instructor_name }}</h3>
+                    <p><strong>Age:</strong> {{ instructor.age }} years</p>
+                    <p><strong>Courses:</strong> {{ instructor.courses.count }}</p>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h3>No instructors found</h3>
+        <p>Please add instructors from the admin panel.</p>
+    </div>
+{% endif %}
+{% endblock %}

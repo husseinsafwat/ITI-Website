@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Courses - ITI Application{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Courses List</h2>
+
+{% if courses %}
+    <div class="card-grid">
+        {% for course in courses %}
+            <a href="{% url 'courses:detail' course.id %}" class="card">
+                <div class="card-image">
+                    {% if course.image_course %}
+                        <img src="{{ course.image_course.url }}" alt="{{ course.course_name }}">
+                    {% else %}
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3em; color: #ddd;">
+                            📚
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <h3>{{ course.course_name }}</h3>
+                    <p><strong>Code:</strong> {{ course.course_code }}</p>
+                    <p><strong>Hours:</strong> {{ course.number_hours_session }} hours</p>
+                    <p><strong>Students:</strong> {{ course.students.count }}</p>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h3>No courses found</h3>
+        <p>Please add courses from the admin panel.</p>
+    </div>
+{% endif %}
+{% endblock %}

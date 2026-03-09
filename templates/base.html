@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ITI Application{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1>ITI Application</h1>
+        <p>Educational Management System</p>
+    </header>
+    
+    <nav>
+        <a href="{% url 'instructors:list' %}">Instructors</a>
+        <a href="{% url 'courses:list' %}">Courses</a>
+        <a href="{% url 'students:list' %}">Students</a>
+    </nav>
+    
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+    
+    <footer>
+        <p>&copy; 2024 ITI Application. All rights reserved.</p>
+    </footer>
+</body>
+</html>

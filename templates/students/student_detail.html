@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.students_name }} - ITI Application{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'students:list' %}">Students</a>
+    <span>/</span>
+    <span>{{ student.students_name }}</span>
+</div>
+
+<div class="detail-container">
+    <div class="detail-header">
+        <div class="detail-image">
+            {% if student.student_photo %}
+                <img src="{{ student.student_photo.url }}" alt="{{ student.students_name }}">
+            {% else %}
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 5em; color: #ddd;">
+                    👤
+                </div>
+            {% endif %}
+        </div>
+        <div class="detail-info">
+            <h2>{{ student.students_name }}</h2>
+            <p><strong>Age:</strong> {{ student.student_age }} years</p>
+            <p><strong>Total Courses:</strong> {{ courses.count }}</p>
+            <p><strong>Member Since:</strong> {{ student.created_at|date:"F d, Y" }}</p>
+        </div>
+    </div>
+    
+    {% if courses %}
+        <h3 class="section-title">Enrolled Courses</h3>
+        <div class="card-grid">
+            {% for course in courses %}
+                <a href="{% url 'courses:detail' course.id %}" class="card">
+                    <div class="card-image">
+                        {% if course.image_course %}
+                            <img src="{{ course.image_course.url }}" alt="{{ course.course_name }}">
+                        {% else %}
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3em; color: #ddd;">
+                                📚
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-content">
+                        <h3>{{ course.course_name }}</h3>
+                        <p><strong>Code:</strong> {{ course.course_code }}</p>
+                        <p><strong>Hours:</strong> {{ course.number_hours_session }} hours</p>
+                        <p><strong>Students in Course:</strong> {{ course.students.count }}</p>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>Not enrolled in any courses</h3>
+            <p>This student hasn't been enrolled in any courses yet.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

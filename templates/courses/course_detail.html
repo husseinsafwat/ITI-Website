@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ course.course_name }} - ITI Application{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="{% url 'courses:list' %}">Courses</a>
+    <span>/</span>
+    <span>{{ course.course_name }}</span>
+</div>
+
+<div class="detail-container">
+    <div class="detail-header">
+        <div class="detail-image">
+            {% if course.image_course %}
+                <img src="{{ course.image_course.url }}" alt="{{ course.course_name }}">
+            {% else %}
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 5em; color: #ddd;">
+                    📚
+                </div>
+            {% endif %}
+        </div>
+        <div class="detail-info">
+            <h2>{{ course.course_name }}</h2>
+            <p><strong>Course Code:</strong> {{ course.course_code }}</p>
+            <p><strong>Hours Per Session:</strong> {{ course.number_hours_session }} hours</p>
+            <p><strong>Total Students:</strong> {{ students.count }}</p>
+            <p><strong>Created:</strong> {{ course.created_at|date:"F d, Y" }}</p>
+        </div>
+    </div>
+    
+    {% if students %}
+        <h3 class="section-title">Students Enrolled in This Course</h3>
+        <div class="list-items">
+            {% for student in students %}
+                <div class="list-item">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 80px; height: 80px; background: #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;">
+                            {% if student.student_photo %}
+                                <img src="{{ student.student_photo.url }}" alt="{{ student.students_name }}" style="width: 100%; height: 100%; object-fit: cover;">
+                            {% else %}
+                                <div style="font-size: 2em; color: #ddd;">👤</div>
+                            {% endif %}
+                        </div>
+                        <div style="flex-grow: 1;">
+                            <h4 style="margin-bottom: 5px;"><a href="{% url 'students:detail' student.id %}">{{ student.students_name }}</a></h4>
+                            <p style="margin: 5px 0; color: #666;">
+                                <strong>Age:</strong> {{ student.student_age }} years
+                            </p>
+                            <p style="margin: 5px 0; color: #666;">
+                                <strong>Enrolled Courses:</strong> {{ student.courses.count }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No students enrolled</h3>
+            <p>Add students to this course from the admin panel.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

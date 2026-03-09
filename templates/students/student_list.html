@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Students - ITI Application{% endblock %}
+
+{% block content %}
+<h2 class="section-title">Students List</h2>
+
+{% if students %}
+    <div class="card-grid">
+        {% for student in students %}
+            <a href="{% url 'students:detail' student.id %}" class="card">
+                <div class="card-image">
+                    {% if student.student_photo %}
+                        <img src="{{ student.student_photo.url }}" alt="{{ student.students_name }}">
+                    {% else %}
+                        <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3em; color: #ddd;">
+                            👤
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <h3>{{ student.students_name }}</h3>
+                    <p><strong>Age:</strong> {{ student.student_age }} years</p>
+                    <p><strong>Courses:</strong> {{ student.courses.count }}</p>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h3>No students found</h3>
+        <p>Please add students from the admin panel.</p>
+    </div>
+{% endif %}
+{% endblock %}
